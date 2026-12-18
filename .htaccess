@@ -1,0 +1,357 @@
+# Apache/LiteSpeed candidate; verify modules/AllowOverride and existing rules before deployment.
+DirectoryIndex index.html index.xml
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Host canônico: sem www
+RewriteCond %{HTTP_HOST} ^www\.otoclinic\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://otoclinic.com.br/$1 [R=301,L]
+# Páginas de teste e demonstração do tema WordPress: removidas definitivamente
+RewriteRule ^(?:home\-teste|sample\-page|quisque\-iaculis|right\-sidebar|left\-sidebar|both\-sidebar|no\-sidebar\-full\-width|robust\-features|responsive\-design|active\-support|contact|donec\-ornare|mauris\-eu\-mollis|spacious|freedom|esteem\-pro|844\-2|cart|checkout|shop|my\-account|loja|carrinho|minha\-conta|finalizar\-compra)/?$ - [G,L]
+# Páginas de preço duplicadas, consolidadas
+RewriteRule ^aparelho\-auditivo\-valor\-no\-mercado/?$ /aparelho-auditivo-preco-no-mercado/ [R=301,L]
+RewriteRule ^aparelho\-de\-surdez\-barato\-e\-de\-qualidade/?$ /aparelho-auditivo-preco-no-mercado/ [R=301,L]
+# Artigos de otorrino unificados em /labirintite/
+RewriteRule ^otite/?$ /labirintite/#otite [R=301,L,NE]
+RewriteRule ^sindrome-de-meniere/?$ /labirintite/#meniere [R=301,L,NE]
+# Textos repetidos unificados (dez/2026)
+RewriteRule ^bateria\-para\-aparelho\-auditivo/?$ /pilha-para-aparelho-auditivo/ [R=301,L,NE]
+RewriteRule ^pilhas\-para\-implante\-coclear/?$ /pilha-para-aparelho-auditivo/ [R=301,L,NE]
+RewriteRule ^existem\-estilos\-diferentes\-de\-aparelhos\-auditivos/?$ /tipos-aparelhos-auditivos/ [R=301,L,NE]
+RewriteRule ^aparelho\-auditivo\-analogico\-x\-aparelho\-auditivo\-digital/?$ /tipos-aparelhos-auditivos/ [R=301,L,NE]
+RewriteRule ^o\-que\-e\-um\-aparelho\-auditivo/?$ /aparelho-auditivo/ [R=301,L,NE]
+RewriteRule ^aparelho\-auricular\-ajuda\-a\-ouvir\-melhor/?$ /aparelho-auditivo/ [R=301,L,NE]
+RewriteRule ^quais\-tipos\-de\-pesquisa\-estao\-sendo\-feitas\-em\-aparelhos\-auditivos/?$ /aparelho-auditivo/ [R=301,L,NE]
+RewriteRule ^sinais\-da\-perda\-auditiva/?$ /como-saber-se-estou-ficando-surdo/ [R=301,L,NE]
+RewriteRule ^problemas\-de\-audicao/?$ /como-saber-se-estou-ficando-surdo/ [R=301,L,NE]
+RewriteRule ^como\-posso\-saber\-se\-eu\-preciso\-de\-um\-aparelho\-auditivo/?$ /como-saber-se-estou-ficando-surdo/ [R=301,L,NE]
+RewriteRule ^tipos\-de\-surdez/?$ /perda-auditiva/ [R=301,L,NE]
+RewriteRule ^som\-alto\-e\-fone\-de\-ouvido\-podem\-causar\-surdez/?$ /usar-fone-de-ouvido-faz-mal/ [R=301,L,NE]
+RewriteRule ^teste\-audicao\-exame\-audiometrico/?$ /audiometria-como-funciona-para-saber-se-voce-precisara-usar-aparelhos-auditivos/ [R=301,L,NE]
+RewriteRule ^quando\-realizar\-o\-exame\-de\-audiometria/?$ /audiometria-como-funciona-para-saber-se-voce-precisara-usar-aparelhos-auditivos/#frequencia [R=301,L,NE]
+RewriteRule ^clinica\-de\-audiometria/?$ /audiometria-zona-norte-sp/ [R=301,L,NE]
+RewriteRule ^qual\-aparelho\-ira\-funcionar\-melhor\-para\-mim/?$ /qual-e-o-melhor-aparelho-auditivo/ [R=301,L,NE]
+RewriteRule ^conheca\-a\-otoclinic\-uma\-empresa\-especializada\-em\-aparelhos\-auditivos/?$ /empresa-de-aparelhos-auditivos/ [R=301,L,NE]
+# Unificado com lote 2 (08/12/2026)
+RewriteRule ^como\-posso\-cuidar\-do\-meu\-aparelho\-auditivo/?$ /quanto-tempo-dura-aparelho-auditivo/ [R=301,L,NE]
+# Deny hidden/internal directories if deployment accidentally includes them.
+RewriteRule "(^|/)\.(?!well-known(?:/|$))" - [F,L]
+RewriteRule ^(?:config|tools|tests|relatorios|seguranca|node_modules|work)(?:/|$) - [F,L]
+RewriteRule ^wp-sitemap-posts-post-1\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^wp-sitemap-posts-page-1\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^wp-sitemap-taxonomies-category-1\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^wp-sitemap-taxonomies-post_tag-1\.xml$ /sitemap.xml [R=301,L]
+RewriteRule ^blog/?$ /blog-otoclinic/ [R=301,L]
+RewriteRule ^blog-otoclinic-1/?$ /blog-otoclinic/ [R=301,L]
+RewriteRule ^author/ramiro/?$ / [R=301,L]
+RewriteRule ^hello-world/?$ /conheca-a-otoclinic-uma-empresa-especializada-em-aparelhos-auditivos/ [R=301,L]
+RewriteRule ^como-os-aparelhos-auditivos-podem-ajudar/?$ /aparelho-auricular-ajuda-a-ouvir-melhor/ [R=301,L]
+RewriteRule ^implante-coclear/?$ /implante-coclear-como-funciona/ [R=301,L]
+RewriteRule ^aparelho-auditivo-preco$ /aparelho-auditivo-preco-no-mercado/ [R=301,L]
+RewriteRule ^aparelho-auditivo-preco/?$ /aparelho-auditivo-preco-no-mercado/ [R=301,L]
+RewriteRule ^wp-sitemap\.xml$ /sitemap.xml [R=301,L]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=233$
+RewriteRule ^$ /audiometria-como-funciona-para-saber-se-voce-precisara-usar-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=533$
+RewriteRule ^$ /zumbido-no-ouvido-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1670$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1669$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1668$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1667$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1410$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1139$
+RewriteRule ^$ /aparelho-auditivo-santana/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1134$
+RewriteRule ^$ /aparelho-auditivo-zona-norte/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=936$
+RewriteRule ^$ /blog-otoclinic/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=879$
+RewriteRule ^$ /acessorios/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=844$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1756$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1755$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1754$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1753$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=786$
+RewriteRule ^$ /aparelhos-auditivos-ipca/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=783$
+RewriteRule ^$ /aparelho-auditivo-della-plus/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=781$
+RewriteRule ^$ /aparelhos-auditivos-uniq/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=779$
+RewriteRule ^$ /aparelho-auditivo-alize/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=776$
+RewriteRule ^$ /aparelho-auditivo-minip/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=773$
+RewriteRule ^$ /aparelho-auditivo-argus/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=770$
+RewriteRule ^$ /aparelhos-auditivos-ambia/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=766$
+RewriteRule ^$ /aparelhos-auditivos-eterna/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=763$
+RewriteRule ^$ /aparelhos-auditivos-classica/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=760$
+RewriteRule ^$ /aparelhos-auditivos-picoforte3/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=757$
+RewriteRule ^$ /aparelhos-auditivos-powermaxx/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=754$
+RewriteRule ^$ /aparelhos-auditivos-solo-t/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=751$
+RewriteRule ^$ /aparelho-auditivo-maxx/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=744$
+RewriteRule ^$ /supero/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=219$
+RewriteRule ^$ /aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1752$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1751$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1750$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1749$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1747$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1746$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1745$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1744$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1743$
+RewriteRule ^$ /blog-otoclinic/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1742$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1741$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=529$
+RewriteRule ^$ /implante-coclear-como-funciona/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=475$
+RewriteRule ^$ /aparelhos-auditivos-minivaleo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=468$
+RewriteRule ^$ /aparelhos-auditivos-valeo-311-az-forte/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=465$
+RewriteRule ^$ /aparelhos-auditivos-valeo-311-forte/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=459$
+RewriteRule ^$ /aparelhos-auditivos-valeo-211-az/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=452$
+RewriteRule ^$ /aparelhos-auditivos-valeo-211/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=450$
+RewriteRule ^$ /aparelhos-auditivos-valeo-33-forte/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=442$
+RewriteRule ^$ /aparelhos-auditivos-valeo-23-az/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=419$
+RewriteRule ^$ /aparelhos-auditivos-valeo22/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=408$
+RewriteRule ^$ /aparelhos-auditivos-valeo-11/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=404$
+RewriteRule ^$ /aparelhos-auditivos-valeo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=339$
+RewriteRule ^$ /otosclerose/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=307$
+RewriteRule ^$ /trauma-acustico/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=299$
+RewriteRule ^$ /perda-auditiva-em-criancas/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=282$
+RewriteRule ^$ /presbiacusia-perda-auditiva-relacionada-a-idade/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=252$
+RewriteRule ^$ /timpanometria/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=248$
+RewriteRule ^$ /sindrome-de-alport/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=222$
+RewriteRule ^$ /aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=123$
+RewriteRule ^$ /perguntas-e-duvidas/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=13$
+RewriteRule ^$ /contato/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=11$
+RewriteRule ^$ /localizacao/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=8$
+RewriteRule ^$ /parcerias/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=6$
+RewriteRule ^$ /servicos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=3$
+RewriteRule ^$ /aparelhosauditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2$
+RewriteRule ^$ /empresa-de-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2134$
+RewriteRule ^$ /audiometria-como-funciona-para-saber-se-voce-precisara-usar-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2121$
+RewriteRule ^$ /como-saber-se-estou-ficando-surdo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2025$
+RewriteRule ^$ /aasi-aparelho-de-amplificacao-sonora-individual/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2020$
+RewriteRule ^$ /aparelho-auditivo-gratis/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2017$
+RewriteRule ^$ /como-saber-se-estou-ficando-surdo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2012$
+RewriteRule ^$ /audiometria-zona-norte-sp/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2009$
+RewriteRule ^$ /surdez-subita/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2006$
+RewriteRule ^$ /usar-fone-de-ouvido-faz-mal/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2003$
+RewriteRule ^$ /perda-auditiva/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=2000$
+RewriteRule ^$ /como-saber-se-estou-ficando-surdo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1996$
+RewriteRule ^$ /surdez-infantil-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1989$
+RewriteRule ^$ /audiologia-clinica-ocupacional-fonoaudiologia/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1979$
+RewriteRule ^$ /aparelho-auditivo-argosy-e-bom/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1973$
+RewriteRule ^$ /aparelho-auditivo-invisivel-existe/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1969$
+RewriteRule ^$ /tipos-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1966$
+RewriteRule ^$ /melhores-marcas-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1962$
+RewriteRule ^$ /aparelho-auditivo-rexton/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1957$
+RewriteRule ^$ /catarro-no-ouvido/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1953$
+RewriteRule ^$ /oliva-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1949$
+RewriteRule ^$ /rinite-e-zumbido-no-ouvido/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1936$
+RewriteRule ^$ /pressao-no-ouvido/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1932$
+RewriteRule ^$ /surdez-e-zumbido-na-gravidez/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=982$
+RewriteRule ^$ /aparelho-auditivo-preco-no-mercado/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1922$
+RewriteRule ^$ /ouvido-entupido-frio/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1918$
+RewriteRule ^$ /dor-de-ouvido-no-frio/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1902$
+RewriteRule ^$ /amplificador-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1876$
+RewriteRule ^$ /como-tirar-cera-do-ouvido/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1623$
+RewriteRule ^$ /otorrinolaringologista-medico/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1561$
+RewriteRule ^$ /desumidificador-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1557$
+RewriteRule ^$ /labirintite/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1551$
+RewriteRule ^$ /implante-coclear-como-funciona/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1416$
+RewriteRule ^$ /como-tirar-agua-do-ouvido/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1391$
+RewriteRule ^$ /labirintite/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1384$
+RewriteRule ^$ /dor-de-ouvido/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1375$
+RewriteRule ^$ /labirintite/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1364$
+RewriteRule ^$ /ouvido-entupido/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1326$
+RewriteRule ^$ /audiometria-como-funciona-para-saber-se-voce-precisara-usar-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1317$
+RewriteRule ^$ /pilha-para-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1295$
+RewriteRule ^$ /pilha-para-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1283$
+RewriteRule ^$ /aparelho-auditivo-mercado-livre/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1216$
+RewriteRule ^$ /aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1013$
+RewriteRule ^$ /aparelho-auditivo-preco-no-mercado/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1008$
+RewriteRule ^$ /aparelho-auditivo-preco-no-mercado/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=911$
+RewriteRule ^$ /qual-e-o-melhor-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1$
+RewriteRule ^$ /empresa-de-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=173$
+RewriteRule ^$ /aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=175$
+RewriteRule ^$ /aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=181$
+RewriteRule ^$ /tipos-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=195$
+RewriteRule ^$ /qual-e-o-melhor-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=79$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=77$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=76$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=61$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=60$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=56$
+RewriteRule ^$ / [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=1740$
+RewriteRule ^$ /empresa-de-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=558$
+RewriteRule ^$ /implante-de-aparelho-auditivo-entra-na-cobertura-de-planos-de-saude/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=179$
+RewriteRule ^$ /como-saber-se-estou-ficando-surdo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=190$
+RewriteRule ^$ /tipos-aparelhos-auditivos/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=199$
+RewriteRule ^$ /que-perguntas-devo-fazer-antes-de-comprar-um-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=215$
+RewriteRule ^$ /aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=212$
+RewriteRule ^$ /quanto-tempo-dura-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=205$
+RewriteRule ^$ /como-posso-ajustar-meu-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=157$
+RewriteRule ^$ /perda-auditiva/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=143$
+RewriteRule ^$ /usar-fone-de-ouvido-faz-mal/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=110$
+RewriteRule ^$ /pilha-para-aparelho-auditivo/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^(?:p|page_id)=96$
+RewriteRule ^$ /testes-auditivos-em-recem-nascidos-trazem-beneficios-a-suas-vidas/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} ^s=([^&]*)$
+RewriteRule ^$ /blog-otoclinic/?q=%1 [R=302,L,NE]
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]) [NC]
+RewriteRule ^(.*)index\.html$ /$1 [R=301,L]
+</IfModule>
+<IfModule mod_mime.c>
+AddCharset UTF-8 .txt .html .xml .css .js
+AddType image/webp .webp
+AddType application/xml .xml
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|xml|json)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(webp|png|jpg|jpeg|svg|ico|css|js)$">
+Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+SetEnvIf Query_String "(^|&)(q|s)=" seo_search
+Header set X-Robots-Tag "noindex, follow" env=seo_search
+Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# Security hardening; Apache 2.4 / LiteSpeed.
+Options -Indexes
+<FilesMatch "(?i)(^\.|\.(?:env|log|sql|bak|old|map|ini|ya?ml|toml|lock|php|phtml|phar|cgi|pl|py|rb|sh|bat|exe)$|^(?:package(?:-lock)?\.json|composer\.(?:json|lock)))">
+Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net https://www.googleadservices.com https://googleads.g.doubleclick.net; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http://www.argosy.com.br https://www.argosy.com.br http://www.nlm.nih.gov https://www.nlm.nih.gov https://*.google-analytics.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://*.doubleclick.net https://www.facebook.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://*.doubleclick.net https://www.facebook.com https://connect.facebook.net; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self' https://api.whatsapp.com https://wa.me; worker-src 'none'; manifest-src 'self'"
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+</IfModule>

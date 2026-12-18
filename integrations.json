@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "mode": "gtm",
+  "productionHost": "otoclinic.com.br",
+  "ga4Id": "G-3YRJFQENKJ",
+  "gtmId": "GTM-MWCD7JMT",
+  "searchConsoleVerification": "PENDENTE",
+  "consentImplementation": "PENDENTE"
+}
